@@ -1,0 +1,727 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html, body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  line-height: 1.5;
+}
+
+body {
+  background: #0b0f1a;
+  color: #f8fafc;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Grafana-like color palette */
+:root {
+  --grafana-bg-primary: #0b0f1a;
+  --grafana-bg-secondary: #161b2e;
+  --grafana-bg-tertiary: #1e2536;
+  --grafana-bg-card: #1e2536;
+  --grafana-border-primary: #2e3440;
+  --grafana-border-secondary: #3d4451;
+  --grafana-text-primary: #f8fafc;
+  --grafana-text-secondary: #c7d0d9;
+  --grafana-text-tertiary: #9fa7b3;
+  --grafana-text-disabled: #6c7784;
+  --grafana-blue: #33a2e5;
+  --grafana-blue-light: #4dabf7;
+  --grafana-green: #73bf69;
+  --grafana-orange: #ff9830;
+  --grafana-red: #f2495c;
+  --grafana-purple: #8c56d1;
+  --grafana-yellow: #f2cc0c;
+  --grafana-pink: #ff6b9d;
+}
+
+/* Custom scrollbar - Grafana style */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--grafana-bg-secondary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--grafana-border-secondary);
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--grafana-text-tertiary);
+}
+
+/* Grafana-style panels */
+.grafana-panel {
+  background: var(--grafana-bg-card);
+  border: 1px solid var(--grafana-border-primary);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  transition: all 0.2s ease;
+}
+
+.grafana-panel:hover {
+  border-color: var(--grafana-border-secondary);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.grafana-panel-header {
+  background: var(--grafana-bg-tertiary);
+  border-bottom: 1px solid var(--grafana-border-primary);
+  padding: 16px 20px;
+  border-radius: 8px 8px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.grafana-panel-body {
+  padding: 20px;
+}
+
+/* Grafana-style buttons */
+.grafana-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  border: 1px solid transparent;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.grafana-btn-primary {
+  background: var(--grafana-blue);
+  color: white;
+  border-color: var(--grafana-blue);
+}
+
+.grafana-btn-primary:hover {
+  background: var(--grafana-blue-light);
+  border-color: var(--grafana-blue-light);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(51, 162, 229, 0.3);
+}
+
+.grafana-btn-secondary {
+  background: var(--grafana-bg-tertiary);
+  color: var(--grafana-text-secondary);
+  border-color: var(--grafana-border-secondary);
+}
+
+.grafana-btn-secondary:hover {
+  background: var(--grafana-bg-secondary);
+  border-color: var(--grafana-border-primary);
+  color: var(--grafana-text-primary);
+}
+
+.grafana-btn-danger {
+  background: var(--grafana-red);
+  color: white;
+  border-color: var(--grafana-red);
+}
+
+.grafana-btn-danger:hover {
+  background: #f55b6c;
+  border-color: #f55b6c);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(242, 73, 92, 0.3);
+}
+
+/* Grafana-style inputs */
+.grafana-input {
+  background: var(--grafana-bg-secondary);
+  border: 1px solid var(--grafana-border-secondary);
+  border-radius: 6px;
+  color: var(--grafana-text-primary);
+  padding: 8px 12px;
+  font-size: 14px;
+  transition: all 0.2s ease;
+  width: 100%;
+}
+
+.grafana-input:focus {
+  outline: none;
+  border-color: var(--grafana-blue);
+  box-shadow: 0 0 0 2px rgba(51, 162, 229, 0.2);
+}
+
+.grafana-input::placeholder {
+  color: var(--grafana-text-tertiary);
+}
+
+/* Grafana-style selects */
+.grafana-select {
+  background: var(--grafana-bg-secondary);
+  border: 1px solid var(--grafana-border-secondary);
+  border-radius: 6px;
+  color: var(--grafana-text-primary);
+  padding: 8px 12px;
+  font-size: 14px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.grafana-select:focus {
+  outline: none;
+  border-color: var(--grafana-blue);
+  box-shadow: 0 0 0 2px rgba(51, 162, 229, 0.2);
+}
+
+.grafana-select option {
+  background: var(--grafana-bg-secondary);
+  color: var(--grafana-text-primary);
+}
+
+/* Grafana-style badges/tags */
+.grafana-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+}
+
+.grafana-badge-info {
+  background: rgba(51, 162, 229, 0.1);
+  color: var(--grafana-blue);
+  border: 1px solid rgba(51, 162, 229, 0.3);
+}
+
+.grafana-badge-success {
+  background: rgba(115, 191, 105, 0.1);
+  color: var(--grafana-green);
+  border: 1px solid rgba(115, 191, 105, 0.3);
+}
+
+.grafana-badge-warning {
+  background: rgba(255, 152, 48, 0.1);
+  color: var(--grafana-orange);
+  border: 1px solid rgba(255, 152, 48, 0.3);
+}
+
+.grafana-badge-error {
+  background: rgba(242, 73, 92, 0.1);
+  color: var(--grafana-red);
+  border: 1px solid rgba(242, 73, 92, 0.3);
+}
+
+.grafana-badge-debug {
+  background: rgba(140, 86, 209, 0.1);
+  color: var(--grafana-purple);
+  border: 1px solid rgba(140, 86, 209, 0.3);
+}
+
+/* Grafana-style metrics cards */
+.grafana-metric-card {
+  background: var(--grafana-bg-card);
+  border: 1px solid var(--grafana-border-primary);
+  border-radius: 8px;
+  padding: 20px;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.grafana-metric-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--grafana-blue), var(--grafana-purple));
+}
+
+.grafana-metric-card:hover {
+  border-color: var(--grafana-border-secondary);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.grafana-metric-value {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--grafana-text-primary);
+  margin-bottom: 4px;
+}
+
+.grafana-metric-label {
+  font-size: 14px;
+  color: var(--grafana-text-tertiary);
+  font-weight: 500;
+}
+
+/* Grafana-style navigation */
+.grafana-nav {
+  background: var(--grafana-bg-secondary);
+  border-bottom: 1px solid var(--grafana-border-primary);
+  padding: 0 24px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.grafana-nav-brand {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--grafana-text-primary);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.grafana-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.grafana-nav-link {
+  color: var(--grafana-text-secondary);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 8px 12px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.grafana-nav-link:hover {
+  color: var(--grafana-text-primary);
+  background: var(--grafana-bg-tertiary);
+}
+
+.grafana-nav-link.active {
+  color: var(--grafana-blue);
+  background: rgba(51, 162, 229, 0.1);
+}
+
+/* Grafana-style status indicators */
+.grafana-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.grafana-status-online {
+  background: rgba(115, 191, 105, 0.1);
+  color: var(--grafana-green);
+  border: 1px solid rgba(115, 191, 105, 0.3);
+}
+
+.grafana-status-offline {
+  background: rgba(108, 119, 132, 0.1);
+  color: var(--grafana-text-disabled);
+  border: 1px solid rgba(108, 119, 132, 0.3);
+}
+
+.grafana-status-streaming {
+  background: rgba(51, 162, 229, 0.1);
+  color: var(--grafana-blue);
+  border: 1px solid rgba(51, 162, 229, 0.3);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* Grafana-style log entries */
+.grafana-log-entry {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--grafana-border-primary);
+  transition: all 0.2s ease;
+  cursor: pointer;
+  position: relative;
+}
+
+.grafana-log-entry:hover {
+  background: var(--grafana-bg-tertiary);
+}
+
+.grafana-log-entry:hover::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--grafana-blue);
+}
+
+.grafana-log-timestamp {
+  color: var(--grafana-text-tertiary);
+  font-size: 12px;
+  font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+  min-width: 120px;
+  flex-shrink: 0;
+}
+
+.grafana-log-level {
+  flex-shrink: 0;
+}
+
+.grafana-log-source {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--grafana-text-secondary);
+  font-size: 12px;
+  min-width: 120px;
+  flex-shrink: 0;
+}
+
+.grafana-log-message {
+  flex: 1;
+  color: var(--grafana-text-primary);
+  font-size: 13px;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+/* Loading states */
+.grafana-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  gap: 16px;
+  color: var(--grafana-text-secondary);
+}
+
+.grafana-loading-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--grafana-border-primary);
+  border-top: 3px solid var(--grafana-blue);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Empty states */
+.grafana-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+  color: var(--grafana-text-secondary);
+}
+
+.grafana-empty-icon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+.grafana-empty-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--grafana-text-primary);
+  margin-bottom: 8px;
+}
+
+.grafana-empty-description {
+  font-size: 14px;
+  max-width: 300px;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--grafana-bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--grafana-border-secondary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--grafana-border-primary);
+}
+
+/* Focus styles for accessibility */
+.grafana-btn:focus-visible,
+.grafana-input:focus-visible,
+.grafana-select:focus-visible {
+  outline: 2px solid var(--grafana-blue);
+  outline-offset: 2px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .grafana-log-entry {
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .grafana-log-timestamp,
+  .grafana-log-source {
+    min-width: auto;
+  }
+
+  .grafana-nav-links {
+    display: none;
+  }
+
+  .grafana-nav {
+    padding: 0 16px;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --grafana-bg-primary: #0b0f1a;
+    --grafana-bg-secondary: #161b2e;
+    --grafana-bg-tertiary: #1e2536;
+    --grafana-bg-card: #1e2536;
+    --grafana-border-primary: #2e3440;
+    --grafana-border-secondary: #3d4451;
+    --grafana-text-primary: #f8fafc;
+    --grafana-text-secondary: #c7d0d9;
+    --grafana-text-tertiary: #9fa7b3;
+    --grafana-text-disabled: #6c7784;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  :root {
+    --grafana-border-primary: #ffffff;
+    --grafana-border-secondary: #ffffff;
+    --grafana-text-primary: #ffffff;
+    --grafana-text-secondary: #ffffff;
+  }
+}
+
+.grafana-log-source {
+  color: var(--grafana-blue);
+  font-size: 12px;
+  font-weight: 500;
+  min-width: 120px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.grafana-log-message {
+  color: var(--grafana-text-primary);
+  font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+  font-size: 13px;
+  line-height: 1.4;
+  word-break: break-word;
+  flex: 1;
+}
+
+/* Grafana-style loading states */
+.grafana-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 40px;
+  color: var(--grafana-text-tertiary);
+}
+
+.grafana-loading-spinner {
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--grafana-border-secondary);
+  border-top: 2px solid var(--grafana-blue);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* Tailwind-compatible Grafana classes */
+.text-grafana-primary { color: var(--grafana-text-primary); }
+.text-grafana-secondary { color: var(--grafana-text-secondary); }
+.text-grafana-tertiary { color: var(--grafana-text-tertiary); }
+.text-grafana-blue { color: var(--grafana-blue); }
+.text-grafana-green { color: var(--grafana-green); }
+.text-grafana-orange { color: var(--grafana-orange); }
+.text-grafana-red { color: var(--grafana-red); }
+.text-grafana-purple { color: var(--grafana-purple); }
+.text-grafana-yellow { color: var(--grafana-yellow); }
+
+.bg-grafana-bg-primary { background-color: var(--grafana-bg-primary); }
+.bg-grafana-bg-secondary { background-color: var(--grafana-bg-secondary); }
+.bg-grafana-bg-tertiary { background-color: var(--grafana-bg-tertiary); }
+.bg-grafana-secondary { background-color: var(--grafana-bg-secondary); }
+.bg-grafana-blue { background-color: var(--grafana-blue); }
+.bg-grafana-green { background-color: var(--grafana-green); }
+.bg-grafana-orange { background-color: var(--grafana-orange); }
+.bg-grafana-red { background-color: var(--grafana-red); }
+.bg-grafana-purple { background-color: var(--grafana-purple); }
+.bg-grafana-yellow { background-color: var(--grafana-yellow); }
+
+.border-grafana-border-secondary { border-color: var(--grafana-border-secondary); }
+.border-grafana-border-primary { border-color: var(--grafana-border-primary); }
+
+.hover\:bg-grafana-bg-secondary:hover { background-color: var(--grafana-bg-secondary); }
+.hover\:text-grafana-blue-hover:hover { color: var(--grafana-blue-light); }
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Grafana-style empty states */
+.grafana-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 60px 20px;
+  text-align: center;
+  color: var(--grafana-text-tertiary);
+}
+
+.grafana-empty-icon {
+  width: 48px;
+  height: 48px;
+  opacity: 0.5;
+}
+
+.grafana-empty-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--grafana-text-secondary);
+  margin: 0;
+}
+
+.grafana-empty-description {
+  font-size: 14px;
+  margin: 0;
+  max-width: 400px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .grafana-nav {
+    padding: 0 16px;
+    height: 56px;
+  }
+
+  .grafana-nav-brand {
+    font-size: 18px;
+  }
+
+  .grafana-nav-links {
+    gap: 16px;
+  }
+
+  .grafana-panel-header {
+    padding: 12px 16px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .grafana-panel-body {
+    padding: 16px;
+  }
+
+  .grafana-log-entry {
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .grafana-log-timestamp,
+  .grafana-log-source {
+    min-width: auto;
+  }
+}
+
+/* Dark mode specific adjustments */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+  }
+}
+
+/* Focus styles for accessibility */
+.grafana-btn:focus-visible,
+.grafana-input:focus-visible,
+.grafana-select:focus-visible {
+  outline: 2px solid var(--grafana-blue);
+  outline-offset: 2px;
+}
+
+/* Utility classes */
+.text-grafana-primary { color: var(--grafana-text-primary); }
+.text-grafana-secondary { color: var(--grafana-text-secondary); }
+.text-grafana-tertiary { color: var(--grafana-text-tertiary); }
+.bg-grafana-primary { background: var(--grafana-bg-primary); }
+.bg-grafana-secondary { background: var(--grafana-bg-secondary); }
+.bg-grafana-tertiary { background: var(--grafana-bg-tertiary); }
+.border-grafana-primary { border-color: var(--grafana-border-primary); }
+.border-grafana-secondary { border-color: var(--grafana-border-secondary); }

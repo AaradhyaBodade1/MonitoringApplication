@@ -1,0 +1,118 @@
+# Dependencies
+node_modules/
+/.pnp
+.pnp.js
+
+# Testing
+/coverage
+
+# Next.js
+/.next/
+/out/
+
+# Production
+/build
+
+# Misc
+.DS_Store
+*.pem
+*.env
+*.env.local
+*.env.development.local
+*.env.test.local
+*.env.production.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# IDEs and editors
+*.swp
+*.swo
+*~
+.DS_Store
+
+# VS Code
+.vscode/
+.vscode-test
+
+# temporary files
+*.tmp
+*.temp
+*.log
+
+# System files
+Thumbs.db
+.AppleDouble
+.LSOverride
+
+# Optional npm cache directory
+.npm
+
+# Optional eslint cache
+.eslintcache
+
+# Build output
+dist/
+build/
+
+# Lock files (optional - include if you want consistent versions)
+# package-lock.json
+# yarn.lock
+# pnpm-lock.yaml
+
+# Docker
+docker-compose.override.yml
+.dockerignore
+
+# Database
+pgdata/
+*.sql
+*.db
+*.sqlite
+*.sqlite3
+
+# OS
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# TypeScript cache
+*.tsbuildinfo
+
+# Next.js cache file
+.next/
+
+# Turbopack cache
+.turbo
+
+# Public files that shouldn't be tracked
+/public
+
+# Nextjs generated type definitions
+next-env.d.ts
+
+# environment-specific files (only track .env.example)
+.env
+.env.local
+.env.*.local
+.env.production.local
+
+# Logs from running tests
+junit.xml
